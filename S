@@ -1,0 +1,79 @@
+--// LocalScript inside StarterGui
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "GagaHubWarning"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Fullscreen background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(20, 0, 0)
+bg.BorderSizePixel = 0
+bg.Parent = screenGui
+
+-- Header text
+local header = Instance.new("TextLabel")
+header.Size = UDim2.new(1, 0, 0.15, 0)
+header.Position = UDim2.new(0, 0, 0.1, 0)
+header.BackgroundTransparency = 1
+header.Text = "GAGA HUB detected suspicious activity"
+header.TextColor3 = Color3.fromRGB(255, 0, 0)
+header.Font = Enum.Font.Arcade
+header.TextScaled = true
+header.Parent = bg
+
+-- Warning message
+local warning = Instance.new("TextLabel")
+warning.Size = UDim2.new(0.9, 0, 0.25, 0)
+warning.Position = UDim2.new(0.05, 0, 0.4, 0)
+warning.BackgroundTransparency = 1
+warning.TextWrapped = true
+warning.Text = "DO NOT LEAVE THE GAME\nTHIS COULD LEAD TO SERIOUS WARNINGS FROM DEVELOPERS\nMAYBE EVEN A BAN"
+warning.TextColor3 = Color3.fromRGB(255, 255, 255)
+warning.Font = Enum.Font.Arcade
+warning.TextScaled = true
+warning.Parent = bg
+
+-- Function to create sliding caution signs
+local function createSlidingWarning()
+    local icon = Instance.new("TextLabel")
+    icon.Size = UDim2.new(0, 40, 0, 40)
+    icon.Position = UDim2.new(math.random(), -20, math.random(), -20)
+    icon.BackgroundTransparency = 1
+    icon.Text = "⚠"
+    icon.TextColor3 = Color3.fromRGB(255, 255, 0)
+    icon.Font = Enum.Font.Arcade
+    icon.TextScaled = true
+    icon.Parent = bg
+
+    -- Pick a random destination
+    local targetPos = UDim2.new(math.random(), -20, math.random(), -20)
+
+    -- Tween movement
+    local tween = TweenService:Create(icon, TweenInfo.new(6, Enum.EasingStyle.Linear), {Position = targetPos})
+    tween:Play()
+
+    -- Remove after done
+    tween.Completed:Connect(function()
+        if icon then icon:Destroy() end
+    end)
+end
+
+-- Use Heartbeat instead of while true loop
+local lastSpawn = 0
+RunService.Heartbeat:Connect(function(dt)
+    lastSpawn += dt
+    if lastSpawn >= 1.5 then
+        lastSpawn = 0
+        createSlidingWarning()
+    end
+end)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/lavacasaturnosaturnita/Hahah/refs/heads/main/Good%20morning%20Trudi%20I%20am%20tho%20I%20will%20%F0%9F%98%8A%20you%20%E2%9D%A4%EF%B8%8F%20you%20%E2%9D%A4%EF%B8%8F%20I%20am%20so%20sorry%20for%20the%20script%20is%20used%20for%20the%20script%20is%20so%20good%20when%20I%20was%20using%20my%20raccoons%20disco%20bee%20if%20you%20have%20a%20good%20day%20please%20find%20attached%20the%20following%20link%20to%20your%20house%20simple%20to%20use%20the%20link%20to%20the%20voice%20of%20reason%20I%20am%20tho%20so%20I%20can't%20add%20to%20the%20voice%20of%20the%20day%20of%20school%20this%20morning%20and%20make%20sure%20%F0%9F%98%83%F0%9F%98%83%F0%9F%98%83%20you%20can%20have%20the%20working%20on%20the%20account%20is%20not%20letting%20me%20send%20pictures%20I%20took%20the%20acc%20back%20or%20call%20us%20at%20least%20show%20up%20in%20the%20trade%20in%20value%20of%20girafe%20the%20link%20to%20some%20other%20time%20with%20the%20money%20is%20not%20working%20properly%20and%20make%20sure%20%F0%9F%98%83%20I%20have%20a%20executor%20or%20be%20square%20the%20server%20for%20the%20script%20is%20so%20good%20when%20I%20die%20it%20is%20not%20working%20and%20I%20will%20be%20showcasing%20the%20latest%20video%20for%20free%20maybe%20we%20can%20make%20a%20script%20that%20sends%20hello%20I%20am%20so%20sorry%20for%20not%20getting%20any%20hits%20the%20spot%20where%20is%20the%20best%20script"))()
